@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +8,13 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome para iconos -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="icon" type="image/png" href="logo.png.png">
     <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -33,70 +38,93 @@
             font-family: 'Inter', sans-serif;
             background-color: #f9f6fc;
         }
+
         .font-serif {
             font-family: 'Playfair Display', serif;
         }
+
         .fade-in {
             animation: fadeIn 0.3s ease-in-out forwards;
         }
+
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
+
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
+
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
     </style>
 </head>
+
 <body class="min-h-screen flex flex-col justify-between text-gray-800">
 
     <!-- Header / Banner de la Pastelería -->
-    <header class="bg-gradient-to-r from-darkPrimary via-primary to-[#8b6fe2] text-white shadow-md relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    <header
+        class="bg-gradient-to-r from-darkPrimary via-primary to-[#8b6fe2] text-white shadow-md relative overflow-hidden">
+        <div
+            class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]">
+        </div>
         <div class="max-w-3xl mx-auto px-4 py-6 text-center relative z-10">
-          <div class="w-20 h-20 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-accent shadow-lg bg-white flex items-center justify-center p-1">
-    <img src="logo.png.png" alt="Logo Mariyu Sabores" class="w-full h-full object-contain">
-</div>
-            <h1 class="font-serif text-3xl md:text-4xl font-bold tracking-wide text-white drop-shadow-sm">Mariyu Sabores</h1>
-            <p class="text-accent text-xs md:text-sm font-medium mt-0.5 tracking-wider uppercase">Pastelería Artesanal</p>
+            <div
+                class="w-20 h-20 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-accent shadow-lg bg-white flex items-center justify-center p-1">
+                <img src="logo.png.png" alt="Logo Mariyu Sabores" class="w-full h-full object-contain">
+            </div>
+            <h1 class="font-serif text-3xl md:text-4xl font-bold tracking-wide text-white drop-shadow-sm">Mariyu Sabores
+            </h1>
+            <p class="text-accent text-xs md:text-sm font-medium mt-0.5 tracking-wider uppercase">Pastelería Artesanal
+            </p>
         </div>
     </header>
 
     <!-- Navegación por Categorías (Pestañas estilo carta) -->
     <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md shadow-sm border-b border-purple-100">
         <div class="max-w-3xl mx-auto px-4 flex justify-center overflow-x-auto no-scrollbar py-2.5 gap-2">
-            <button onclick="switchCategory('cookies')" id="btn-cookies" class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 shadow-sm bg-primary text-white scale-105">
+            <button onclick="switchCategory('cookies')" id="btn-cookies"
+                class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 shadow-sm bg-primary text-white scale-105">
                 <i class="fa-solid fa-cookie-bite"></i> Cookies
             </button>
-            <button onclick="switchCategory('brownies')" id="btn-brownies" class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-purple-50 hover:text-primary">
+            <button onclick="switchCategory('brownies')" id="btn-brownies"
+                class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-purple-50 hover:text-primary">
                 <i class="fa-solid fa-square text-xs"></i> Brownies
             </button>
-            <button onclick="switchCategory('tortas')" id="btn-tortas" class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-purple-50 hover:text-primary">
+            <button onclick="switchCategory('tortas')" id="btn-tortas"
+                class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-purple-50 hover:text-primary">
                 <i class="fa-solid fa-birthday-cake"></i> Tortas
             </button>
-          
+
             <!-- Botón para administrar productos -->
             <!--<button onclick="openAdminModal()" class="px-3 py-2 rounded-full text-xs md:text-sm font-semibold bg-darkPrimary text-accent hover:bg-black transition-all flex items-center gap-1 shadow-sm ml-1">
                 <i class="fa-solid fa-gear"></i> Editar
             </button> -->
-        
+
         </div>
     </nav>
 
     <!-- Contenido Principal (Carta compacta: 2 elementos por línea) -->
     <main class="max-w-3xl mx-auto px-4 py-6 flex-grow w-full">
-        
+
         <!-- Categoría: Cookies -->
         <div id="section-cookies" class="category-section fade-in">
             <div class="flex items-center justify-between mb-4 border-b border-purple-100 pb-2">
                 <h2 class="font-serif text-xl md:text-2xl font-bold text-darkPrimary flex items-center gap-2">
                     <span class="text-primary"><i class="fa-solid fa-cookie-bite"></i></span> Cookies
                 </h2>
-                <span class="text-[11px] font-semibold uppercase tracking-wider bg-purple-100 text-primary px-2.5 py-0.5 rounded-full">Carta</span>
+                <span
+                    class="text-[11px] font-semibold uppercase tracking-wider bg-purple-100 text-primary px-2.5 py-0.5 rounded-full">Carta</span>
             </div>
             <div id="grid-cookies" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Se inyecta dinámicamente con JS -->
@@ -109,7 +137,8 @@
                 <h2 class="font-serif text-xl md:text-2xl font-bold text-darkPrimary flex items-center gap-2">
                     <span class="text-primary"><i class="fa-solid fa-square"></i></span> Brownies
                 </h2>
-                <span class="text-[11px] font-semibold uppercase tracking-wider bg-purple-100 text-primary px-2.5 py-0.5 rounded-full">Carta</span>
+                <span
+                    class="text-[11px] font-semibold uppercase tracking-wider bg-purple-100 text-primary px-2.5 py-0.5 rounded-full">Carta</span>
             </div>
             <div id="grid-brownies" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Se inyecta dinámicamente con JS -->
@@ -122,7 +151,8 @@
                 <h2 class="font-serif text-xl md:text-2xl font-bold text-darkPrimary flex items-center gap-2">
                     <span class="text-primary"><i class="fa-solid fa-birthday-cake"></i></span> Tortas
                 </h2>
-                <span class="text-[11px] font-semibold uppercase tracking-wider bg-purple-100 text-primary px-2.5 py-0.5 rounded-full">Carta</span>
+                <span
+                    class="text-[11px] font-semibold uppercase tracking-wider bg-purple-100 text-primary px-2.5 py-0.5 rounded-full">Carta</span>
             </div>
             <div id="grid-tortas" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Se inyecta dinámicamente con JS -->
@@ -176,19 +206,31 @@
                     <h4 class="text-xs font-bold text-gray-700 mb-2">Productos actuales:</h4>
                     <div id="admin-product-list" class="space-y-1.5 max-h-36 overflow-y-auto">
                         
-                    -->    
-                        <!-- Listado --> 
-                    </div>
-                </div>
-            </div>
-        </div>
+                    -->
+    <!-- Listado -->
+    </div>
+    </div>
+    </div>
+    </div>
     </div>
 
     <!-- Footer -->
     <footer class="bg-darkPrimary text-white py-4 mt-8 border-t border-accent/30 text-xs">
-        <div class="max-w-3xl mx-auto px-4 text-center">
+        <div class="max-w-3xl mx-auto px-4 text-center space-y-1.5">
             <p class="font-serif font-bold text-accent">Mariyu Sabores</p>
             <p class="text-[11px] text-gray-300 mt-0.5">Hecho casero con amor.</p>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-1">
+                <a href="https://instagram.com/mariyu_sabores" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-gray-200 hover:text-accent transition-colors">
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    <span>@mariyu_sabores</span>
+                </a>
+                <a href="tel:+541132058078"
+                    class="inline-flex items-center gap-1.5 text-gray-200 hover:text-accent transition-colors">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    <span>11 3205-8078</span>
+                </a>
+            </div>
         </div>
     </footer>
 
@@ -223,6 +265,20 @@
                     price: "1.900",
                     description: "Tradicional crujiente por fuera y suave por dentro.",
                     image: "https://images.unsplash.com/photo-1548365328-8c6db3220e4c?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                    id: 10,
+                    name: "Cookie Doble Chocolate",
+                    price: "2.700",
+                    description: "Cookie de cacao con trozos de chocolate semiamargo.",
+                    image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                    id: 11,
+                    name: "Cookie Choco Avellana",
+                    price: "3.000",
+                    description: "Cookie suave con centro cremoso de chocolate y avellanas.",
+                    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=400&q=80"
                 }
             ],
             brownies: [
@@ -287,9 +343,9 @@
             Object.keys(menuData).forEach(cat => {
                 const grid = document.getElementById(`grid-${cat}`);
                 if (!grid) return;
-                
+
                 grid.innerHTML = '';
-                
+
                 if (menuData[cat].length === 0) {
                     grid.innerHTML = `<div class="col-span-2 text-center py-6 text-gray-400 text-xs italic">No hay productos en esta sección.</div>`;
                     return;
@@ -298,7 +354,7 @@
                 menuData[cat].forEach(prod => {
                     const card = document.createElement('div');
                     card.className = "bg-white rounded-xl shadow-xs hover:shadow-md transition duration-200 border border-purple-50 p-3 flex gap-3 items-center";
-                    
+
                     const placeholderImg = `https://placehold.co/200x200/715cc8/ffffff?text=${encodeURIComponent(prod.name)}`;
                     const imgSrc = prod.image && prod.image.trim() !== '' ? prod.image : placeholderImg;
 
@@ -409,9 +465,10 @@
             showNotification('Producto eliminado.');
         }
 
-        window.onload = function() {
+        window.onload = function () {
             renderMenu();
         };
     </script>
 </body>
+
 </html>
