@@ -112,6 +112,56 @@
             }
         }
 
+        .product-card {
+            cursor: pointer;
+        }
+
+        .product-modal {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            max-width: none;
+            height: 100%;
+            max-height: none;
+            margin: 0;
+            padding: 1rem;
+            border: 0;
+            overflow-y: auto;
+            background: transparent;
+        }
+
+        .product-modal[open] {
+            display: grid;
+            place-items: center;
+        }
+
+        .product-modal::backdrop {
+            background: rgba(15, 35, 25, 0.72);
+            backdrop-filter: blur(5px);
+        }
+
+        .product-modal-panel {
+            animation: modalExpand 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes modalExpand {
+            from {
+                opacity: 0;
+                transform: scale(0.92) translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .product-modal-panel {
+                animation: none;
+            }
+        }
+
         .fade-in {
             animation: fadeIn 0.3s ease-in-out forwards;
         }
@@ -173,8 +223,12 @@
     <!-- Navegación por Categorías (Pestañas estilo carta) -->
     <nav class="sticky top-0 z-30 bg-[#fffaf0]/95 backdrop-blur-md shadow-sm border-b border-red-100">
         <div class="max-w-3xl mx-auto px-4 flex justify-center overflow-x-auto no-scrollbar py-2.5 gap-2">
-            <button onclick="switchCategory('cookies')" id="btn-cookies"
+            <button onclick="switchCategory('pan-dulces')" id="btn-pan-dulces"
                 class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 shadow-sm bg-primary text-white scale-105">
+                <i class="fa-solid fa-bread-slice"></i> Pan dulces
+            </button>
+            <button onclick="switchCategory('cookies')" id="btn-cookies"
+                class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-purple-50 hover:text-primary">
                 <i class="fa-solid fa-cookie-bite"></i> Cookies
             </button>
             <button onclick="switchCategory('brownies')" id="btn-brownies"
@@ -185,11 +239,6 @@
                 class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-purple-50 hover:text-primary">
                 <i class="fa-solid fa-birthday-cake"></i> Tortas
             </button>
-            <button onclick="switchCategory('pan-dulces')" id="btn-pan-dulces"
-                class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-red-50 hover:text-primary">
-                <i class="fa-solid fa-bread-slice"></i> Pan dulces
-            </button>
-
             <!-- Botón para administrar productos -->
             <!--<button onclick="openAdminModal()" class="px-3 py-2 rounded-full text-xs md:text-sm font-semibold bg-darkPrimary text-accent hover:bg-black transition-all flex items-center gap-1 shadow-sm ml-1">
                 <i class="fa-solid fa-gear"></i> Editar
@@ -202,7 +251,7 @@
     <main class="max-w-3xl mx-auto px-4 py-6 flex-grow w-full">
 
         <!-- Categoría: Cookies -->
-        <div id="section-cookies" class="category-section fade-in">
+        <div id="section-cookies" class="category-section hidden fade-in">
             <div class="flex items-center justify-between mb-4 border-b border-purple-100 pb-2">
                 <h2 class="font-serif text-xl md:text-2xl font-bold text-darkPrimary flex items-center gap-2">
                     <span class="text-primary"><i class="fa-solid fa-cookie-bite"></i></span> Cookies
@@ -244,7 +293,7 @@
         </div>
 
         <!-- Categoría: Pan dulces -->
-        <div id="section-pan-dulces" class="category-section hidden fade-in">
+        <div id="section-pan-dulces" class="category-section fade-in">
             <div class="flex items-center justify-between mb-4 border-b border-red-100 pb-2">
                 <h2 class="font-serif text-xl md:text-2xl font-bold text-darkPrimary flex items-center gap-2">
                     <span class="text-primary"><i class="fa-solid fa-bread-slice"></i></span> Pan dulces
@@ -258,6 +307,34 @@
         </div>
 
     </main>
+
+    <dialog id="product-modal" class="product-modal" aria-labelledby="product-modal-title"
+        onclick="if (event.target === this) this.close()">
+        <div class="product-modal-panel relative w-full max-w-3xl overflow-hidden rounded-3xl border border-accent/50 bg-[#fffaf0] shadow-2xl">
+            <form method="dialog" class="absolute right-3 top-3 z-10">
+                <button type="submit" aria-label="Cerrar detalles"
+                    class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-darkPrimary shadow transition hover:bg-white">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </form>
+            <div class="grid md:grid-cols-2">
+                <div class="h-64 bg-green-50 sm:h-80 md:h-full md:min-h-[400px]">
+                    <img id="product-modal-image" src="" alt=""
+                        class="h-full w-full object-cover">
+                </div>
+                <div class="flex flex-col justify-center p-6 sm:p-8">
+                    <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Mariyu Sabores</p>
+                    <h2 id="product-modal-title" class="font-serif text-2xl font-bold text-darkPrimary sm:text-3xl"></h2>
+                    <p id="product-modal-description" class="mt-3 text-sm leading-relaxed text-gray-600"></p>
+                    <p id="product-modal-price" class="mt-4 w-fit rounded-lg bg-amber-100 px-3 py-1.5 text-sm font-bold text-darkPrimary"></p>
+                    <div id="product-modal-sizes" class="mt-5 hidden">
+                        <h3 class="mb-2 text-xs font-bold uppercase tracking-wide text-darkPrimary">Elegí el tamaño</h3>
+                        <div id="product-modal-size-options" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
     <!-- Modal Administrador -->
     <!--<div id="admin-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -493,22 +570,25 @@
 
                 menuData[cat].forEach(prod => {
                     const card = document.createElement('div');
-                    card.className = "bg-white rounded-xl shadow-xs hover:shadow-md transition duration-200 border border-purple-50 p-3 flex gap-3 items-center";
+                    card.className = "product-card bg-white rounded-xl shadow-xs hover:shadow-md transition duration-200 border border-purple-50 p-3 flex gap-3 items-center";
+                    card.addEventListener('click', event => {
+                        const sizeOption = event.target.closest('[data-size-option]');
+                        openProductModal(prod, sizeOption ? sizeOption.dataset.sizeOption : '');
+                    });
 
                     const placeholderImg = `https://placehold.co/200x200/276749/ffffff?text=${encodeURIComponent(prod.name)}`;
                     const imgSrc = prod.image && prod.image.trim() !== '' ? prod.image : placeholderImg;
                     const displayPrice = /^\d/.test(prod.price) ? `$${prod.price}` : prod.price;
                     const purchaseOptions = prod.sizes
                         ? `<div class="mt-2 grid grid-cols-2 gap-2">${prod.sizes.map(size => `
-                            <button onclick="selectItem('${prod.name} (${size.weight})', '${size.price}')"
+                            <button type="button" data-size-option="${size.weight}"
                                 class="rounded-lg border border-green-200 bg-green-50 px-2 py-1.5 text-left text-[10px] font-semibold text-darkPrimary hover:bg-green-100 transition">
                                 <span class="block">${size.weight}</span>
                                 <span class="block text-[9px] font-medium text-gray-600">${size.price}</span>
                             </button>
                         `).join('')}</div>`
                         : `<div class="mt-2 flex items-center justify-between">
-                            <button onclick="selectItem('${prod.name}', '${prod.price}')"
-                                class="text-[10px] bg-purple-50 text-primary hover:bg-primary hover:text-white px-2.5 py-1 rounded-md font-semibold transition"></button>
+                            <button type="button" class="text-[10px] bg-green-50 text-primary hover:bg-primary hover:text-white px-2.5 py-1 rounded-md font-semibold transition">Ver detalle</button>
                         </div>`;
 
                     card.innerHTML = `
@@ -521,7 +601,7 @@
                                 <h3 class="font-serif text-sm sm:text-base font-bold text-darkPrimary truncate">${prod.name}</h3>
                                 ${displayPrice ? `<span class="text-xs sm:text-sm font-bold text-primary whitespace-nowrap bg-amber-50 px-2 py-0.5 rounded-md">${displayPrice}</span>` : ''}
                             </div>
-                           <p class="text-gray-600 text-[11px] sm:text-xs leading-snug mt-1 line-clamp-2">${prod.description}</p>
+                           <p class="product-description text-gray-600 text-[11px] sm:text-xs leading-snug mt-1 line-clamp-2">${prod.description}</p>
                             ${purchaseOptions}
                         </div> 
 
@@ -530,6 +610,47 @@
                 });
             });
             renderAdminList();
+        }
+
+        function openProductModal(product, selectedSize) {
+            const modal = document.getElementById('product-modal');
+            const placeholderImg = `https://placehold.co/800x800/276749/ffffff?text=${encodeURIComponent(product.name)}`;
+            const image = document.getElementById('product-modal-image');
+            image.src = product.image && product.image.trim() !== '' ? product.image : placeholderImg;
+            image.alt = product.name;
+            image.onerror = function () {
+                this.onerror = null;
+                this.src = placeholderImg;
+            };
+            document.getElementById('product-modal-title').textContent = product.name;
+            document.getElementById('product-modal-description').textContent = product.description;
+
+            const price = document.getElementById('product-modal-price');
+            const sizeSection = document.getElementById('product-modal-sizes');
+            const sizeOptions = document.getElementById('product-modal-size-options');
+            sizeOptions.textContent = '';
+
+            if (product.sizes) {
+                price.classList.add('hidden');
+                sizeSection.classList.remove('hidden');
+                product.sizes.forEach(size => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm font-semibold text-darkPrimary transition hover:bg-green-100';
+                    button.textContent = `${size.weight} · ${size.price}`;
+                    if (size.weight === selectedSize) {
+                        button.classList.add('ring-2', 'ring-primary');
+                    }
+                    button.addEventListener('click', () => selectItem(`${product.name} (${size.weight})`, size.price));
+                    sizeOptions.appendChild(button);
+                });
+            } else {
+                sizeSection.classList.add('hidden');
+                price.textContent = /^\d/.test(product.price) ? `$${product.price}` : product.price;
+                price.classList.remove('hidden');
+            }
+
+            if (!modal.open) modal.showModal();
         }
 
         function selectItem(name, price) {
