@@ -186,6 +186,121 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        .b2b-section {
+            padding: 1.5rem;
+            border: 1px solid rgba(39, 103, 73, 0.18);
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        .b2b-container {
+            max-width: 60rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .b2b-badge {
+            display: inline-block;
+            margin-bottom: 0.75rem;
+            padding: 0.375rem 0.875rem;
+            border-radius: 9999px;
+            background: #e8f2ec;
+            color: #276749;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .b2b-title {
+            margin: 0 0 0.875rem;
+            color: #153c2c;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 700;
+        }
+
+        .b2b-subtitle {
+            max-width: 40rem;
+            margin: 0 auto 1.5rem;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .b2b-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .b2b-card {
+            padding: 1.25rem;
+            border: 1px solid #e8eee9;
+            border-radius: 0.875rem;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(21, 60, 44, 0.06);
+            text-align: left;
+        }
+
+        .b2b-card h3 {
+            margin: 0 0 0.625rem;
+            color: #276749;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .b2b-card p {
+            margin: 0;
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .b2b-cta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .b2b-button {
+            padding: 0.875rem 1.5rem;
+            border-radius: 9999px;
+            background: #276749;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .b2b-button:hover {
+            transform: translateY(-2px);
+            background: #153c2c;
+        }
+
+        .b2b-button:focus-visible {
+            outline: 3px solid #e5b94c;
+            outline-offset: 3px;
+        }
+
+        .b2b-note {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 480px) {
+            .b2b-section {
+                padding: 1.25rem 1rem;
+            }
+
+            .b2b-button {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
@@ -234,6 +349,10 @@
             <button onclick="switchCategory('brownies')" id="btn-brownies"
                 class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-purple-50 hover:text-primary">
                 <i class="fa-solid fa-square text-xs"></i> Brownies
+            </button>
+            <button onclick="switchCategory('cafeterias')" id="btn-cafeterias"
+                class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-purple-50 hover:text-primary">
+                <i class="fa-solid fa-store"></i> Venta mayorista
             </button>
             <!-- Botón para administrar productos -->
             <!--<button onclick="openAdminModal()" class="px-3 py-2 rounded-full text-xs md:text-sm font-semibold bg-darkPrimary text-accent hover:bg-black transition-all flex items-center gap-1 shadow-sm ml-1">
@@ -290,6 +409,44 @@
             </div>
         </div>
 
+<!-- SECCIÓN MAYORISTA / CAFETERÍAS -->
+<section id="section-cafeterias" class="category-section hidden fade-in b2b-section">
+  <div class="b2b-container">
+    <span class="b2b-badge">Venta Mayorista</span>
+    <h2 class="b2b-title">¿Tenés una cafetería o local gastronómico?</h2>
+    <p class="b2b-subtitle">
+      Llevá nuestros budines, cookies y brownies artesanales a tu vitrina.
+      Elaboración fresca a pedido, recetas caseras y precios especiales por volumen.
+    </p>
+
+    <div class="b2b-grid">
+      <div class="b2b-card">
+        <h3>☕ Pensado para tu carta</h3>
+        <p>Budines enteros o feteados, cookies XL y brownies listos para servir y acompañar el café.</p>
+      </div>
+      <div class="b2b-card">
+        <h3> oven-fresh Elaboración a pedido</h3>
+        <p>Horneamos cada pedido de forma artesanal para asegurar máxima frescura y sabor casero.</p>
+      </div>
+      <div class="b2b-card">
+        <h3>📦 Entregas programadas</h3>
+        <p>Coordinamos días fijos de entrega y pedidos mínimos flexibles adaptados a tu local.</p>
+      </div>
+    </div>
+
+    <div class="b2b-cta">
+      <a
+        href="https://wa.me/5491135992371?text=Hola%20Mariyu%20Sabores!%20Tengo%20una%20cafeter%C3%ADa%20y%20me%20interesa%20recibir%20la%20lista%20de%20precios%20mayorista."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="b2b-button">
+        Pedir lista de precios mayorista por WhatsApp
+      </a>
+      <span class="b2b-note">También podés pedir una caja de degustación para probar nuestros productos.</span>
+    </div>
+  </div>
+</section>
+
     </main>
 
     <dialog id="product-modal" class="product-modal" aria-labelledby="product-modal-title"
@@ -320,52 +477,6 @@
         </div>
     </dialog>
 
-    <!-- Modal Administrador -->
-    <!--<div id="admin-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-purple-100 transform transition-all">
-            <div class="bg-darkPrimary text-white px-5 py-3.5 flex justify-between items-center">
-                <h3 class="font-serif text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-accent"></i> Administrar Menú</h3>
-                <button onclick="closeAdminModal()" class="text-gray-300 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="p-5 max-h-[75vh] overflow-y-auto">
-                <p class="text-xs text-gray-600 mb-3">Agrega o administra los productos de tu carta:</p>
-                
-                <form id="product-form" onsubmit="handleProductSubmit(event)" class="space-y-3 text-xs">
-                    <div>
-                        <label class="block font-semibold text-gray-700 uppercase mb-1">Categoría</label>
-                        <select id="form-category" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none">
-                            <option value="cookies">Cookies</option>
-                            <option value="brownies">Brownies</option>
-                            <option value="tortas">Tortas</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-gray-700 uppercase mb-1">Nombre</label>
-                        <input type="text" id="form-name" required placeholder="Ej. Cookie Rellena" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-gray-700 uppercase mb-1">Precio ($)</label>
-                        <input type="number" id="form-price" required placeholder="Ej. 2500" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-gray-700 uppercase mb-1">Descripción corta</label>
-                        <textarea id="form-desc" rows="2" required placeholder="Breve detalle..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-gray-700 uppercase mb-1">URL de la Foto (Opcional)</label>
-                        <input type="url" id="form-image" placeholder="https://..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:outline-none">
-                    </div>
-                    <div class="pt-1 flex gap-2">
-                        <button type="submit" class="flex-1 bg-primary text-white font-semibold py-2 rounded-lg hover:bg-darkPrimary transition shadow">Guardar</button>
-                        <button type="button" onclick="closeAdminModal()" class="bg-gray-100 text-gray-700 font-semibold px-3 py-2 rounded-lg hover:bg-gray-200 transition">Cancelar</button>
-                    </div>
-                </form>
-
-                <div class="mt-6 border-t pt-3">
-                    <h4 class="text-xs font-bold text-gray-700 mb-2">Productos actuales:</h4>
-                    <div id="admin-product-list" class="space-y-1.5 max-h-36 overflow-y-auto">
-                        
-                    -->
     <!-- Listado -->
     </div>
     </div>
