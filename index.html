@@ -350,6 +350,10 @@
                 class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-purple-50 hover:text-primary">
                 <i class="fa-solid fa-square text-xs"></i> Brownies
             </button>
+            <button onclick="switchCategory('budines')" id="btn-budines"
+                class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-purple-50 hover:text-primary">
+                <i class="fa-solid fa-bread-slice"></i> Budines
+            </button>
             <button onclick="switchCategory('cafeterias')" id="btn-cafeterias"
                 class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 bg-gray-100 text-gray-600 hover:bg-purple-50 hover:text-primary">
                 <i class="fa-solid fa-store"></i> Venta mayorista
@@ -393,7 +397,19 @@
             </div>
         </div>
 
-       
+        <!-- Categoría: Budines -->
+        <div id="section-budines" class="category-section hidden fade-in">
+            <div class="flex items-center justify-between mb-4 border-b border-purple-100 pb-2">
+                <h2 class="font-serif text-xl md:text-2xl font-bold text-darkPrimary flex items-center gap-2">
+                    <span class="text-primary"><i class="fa-solid fa-bread-slice"></i></span> Budines
+                </h2>
+                <span
+                    class="text-[11px] font-semibold uppercase tracking-wider bg-purple-100 text-primary px-2.5 py-0.5 rounded-full">Carta</span>
+            </div>
+            <div id="grid-budines" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Se inyecta dinámicamente con JS -->
+            </div>
+        </div>
 
         <!-- Categoría: Pan dulces -->
         <div id="section-pan-dulces" class="category-section fade-in">
@@ -622,6 +638,63 @@
                     ]
                 },
                 
+            ],
+            budines: [
+                {
+                    id: 15,
+                    name: "Budín de naranja y chocolate",
+                    description: "Budín artesanal de naranja con trozos de chocolate.",
+                    sizes: [
+                        { weight: "Grande", price: "$9.000" },
+                        { weight: "Mediano", price: "$13.000" },
+                        { weight: "Chico", price: "$24.000" }
+                    ]
+                },
+                {
+                    id: 16,
+                    name: "Budín inglés",
+                    description: "Budín inglés artesanal.",
+                    sizes: [
+                        { weight: "Grande", price: "$10.000" },
+                        { weight: "Mediano", price: "$13.000" },
+                        { weight: "Chico", price: "$20.000" }
+                    ]
+                },
+                {
+                    id: 17,
+                    name: "Budín de limón",
+                    description: "Budín artesanal con sabor a limón.",
+                    sizes: [
+                        { weight: "Grande", price: "$8.000" },
+                        { weight: "Mediano", price: "$11.000" },
+                        { weight: "Chico", price: "$23.000" }
+                    ]
+                },
+                {
+                    id: 18,
+                    name: "Budín de limón mango",
+                    description: "Budín artesanal con sabor a mango.",
+                    sizes:  [{ weight: "Mediano", price: "$13.000" }]
+                },
+                {
+                    id: 19,
+                    name: "Budín de frambuesa y chips de chocolate",
+                    description: "Budín artesanal de frambuesa, disponible en tamaño grande.",
+                    sizes: [{ weight: "Grande", price: "$20.000" }]
+                },
+                
+                {
+                    id: 21,
+                    name: "Carrot cake",
+                    description: "Carrot cake artesanal, disponible en tamaño grande.",
+                    sizes: [{ weight: "Grande", price: "$18.000" }]
+                },
+                {
+                    id: 22,
+                    name: "Box de budines",
+                    description: "Incluye un budín de chocolate, uno de limón y uno inglés. Cada budín pesa aproximadamente 300 gr."
+                    
+                }
             ]
         };
 
@@ -670,7 +743,7 @@
                             <button type="button" data-size-option="${size.weight}"
                                 class="rounded-lg border border-green-200 bg-green-50 px-2 py-1.5 text-left text-[10px] font-semibold text-darkPrimary hover:bg-green-100 transition">
                                 <span class="block">${size.weight}</span>
-                                <span class="block text-[9px] font-medium text-gray-600">${size.price}</span>
+                                ${size.price ? `<span class="block text-[9px] font-medium text-gray-600">${size.price}</span>` : ''}
                             </button>
                         `).join('')}</div>`
                         : `<div class="mt-2 flex items-center justify-between">
@@ -723,7 +796,7 @@
                     const button = document.createElement('button');
                     button.type = 'button';
                     button.className = 'rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm font-semibold text-darkPrimary transition hover:bg-green-100';
-                    button.textContent = `${size.weight} · ${size.price}`;
+                    button.textContent = size.price ? `${size.weight} · ${size.price}` : size.weight;
                     if (size.weight === selectedSize) {
                         button.classList.add('ring-2', 'ring-primary');
                     }
@@ -733,7 +806,7 @@
             } else {
                 sizeSection.classList.add('hidden');
                 price.textContent = /^\d/.test(product.price) ? `$${product.price}` : product.price;
-                price.classList.remove('hidden');
+                price.classList.toggle('hidden', !price.textContent);
             }
 
             if (!modal.open) modal.showModal();
@@ -741,7 +814,7 @@
 
         function selectItem(name, price) {
             const displayPrice = /^\d/.test(price) ? `$${price}` : price;
-            showNotification(`¡Seleccionaste: ${name} (${displayPrice})!`);
+            showNotification(`¡Seleccionaste: ${name}${displayPrice ? ` (${displayPrice})` : ''}!`);
         }
 
         function showNotification(msg) {
