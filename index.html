@@ -20,10 +20,10 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#276749',
-                        darkPrimary: '#153c2c',
-                        accent: '#e5b94c',
-                        lightBg: '#fffaf0'
+                        primary: '#9b82c8',
+                        darkPrimary: '#59486b',
+                        accent: '#efb6c7',
+                        lightBg: '#fdfaff'
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
@@ -36,7 +36,7 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #fffaf0;
+            background-color: #fdfaff;
         }
 
         main {
@@ -44,72 +44,8 @@
             isolation: isolate;
         }
 
-        main::before {
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            border-radius: 1.5rem;
-            background-image:
-                radial-gradient(circle, rgba(39, 103, 73, 0.16) 1.5px, transparent 2px),
-                radial-gradient(circle, rgba(155, 38, 53, 0.13) 1px, transparent 2px),
-                radial-gradient(circle, rgba(229, 185, 76, 0.2) 2px, transparent 3px);
-            background-position: 0 0, 17px 23px, 30px 12px;
-            background-size: 46px 46px, 64px 64px, 112px 112px;
-            content: "";
-            pointer-events: none;
-        }
-
         .font-serif {
             font-family: 'Playfair Display', serif;
-        }
-
-        .holiday-lights {
-            position: absolute;
-            inset: 0 4% auto;
-            z-index: 20;
-            display: flex;
-            justify-content: space-between;
-            height: 24px;
-            border-top: 2px solid rgba(229, 185, 76, 0.75);
-            border-radius: 0 0 50% 50%;
-            pointer-events: none;
-        }
-
-        .holiday-lights span {
-            width: 9px;
-            height: 12px;
-            margin-top: 3px;
-            border-radius: 2px 2px 50% 50%;
-            background: #e5b94c;
-            box-shadow: 0 0 9px 3px currentColor;
-            animation: twinkle 1.8s ease-in-out infinite alternate;
-        }
-
-        .holiday-lights span:nth-child(3n + 1) {
-            color: #ff5263;
-            background: #ff5263;
-        }
-
-        .holiday-lights span:nth-child(3n + 2) {
-            color: #ffe083;
-            background: #ffe083;
-            animation-delay: 0.6s;
-        }
-
-        .holiday-lights span:nth-child(3n) {
-            color: #75e6a1;
-            background: #75e6a1;
-            animation-delay: 1.2s;
-        }
-
-        @keyframes twinkle {
-            from {
-                opacity: 0.55;
-            }
-
-            to {
-                opacity: 1;
-            }
         }
 
         .product-card {
@@ -205,8 +141,8 @@
             margin-bottom: 0.75rem;
             padding: 0.375rem 0.875rem;
             border-radius: 9999px;
-            background: #e8f2ec;
-            color: #276749;
+            background: #eee7f7;
+            color: #59486b;
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.05em;
@@ -215,7 +151,7 @@
 
         .b2b-title {
             margin: 0 0 0.875rem;
-            color: #153c2c;
+            color: #59486b;
             font-family: 'Playfair Display', serif;
             font-size: clamp(1.5rem, 5vw, 2rem);
             font-weight: 700;
@@ -238,7 +174,7 @@
 
         .b2b-card {
             padding: 1.25rem;
-            border: 1px solid #e8eee9;
+            border: 1px solid #eadff2;
             border-radius: 0.875rem;
             background: #fff;
             box-shadow: 0 4px 12px rgba(21, 60, 44, 0.06);
@@ -247,7 +183,7 @@
 
         .b2b-card h3 {
             margin: 0 0 0.625rem;
-            color: #276749;
+            color: #59486b;
             font-size: 1.05rem;
             font-weight: 700;
         }
@@ -269,7 +205,7 @@
         .b2b-button {
             padding: 0.875rem 1.5rem;
             border-radius: 9999px;
-            background: #276749;
+            background: #9b82c8;
             color: #fff;
             font-size: 0.95rem;
             font-weight: 700;
@@ -279,11 +215,11 @@
 
         .b2b-button:hover {
             transform: translateY(-2px);
-            background: #153c2c;
+            background: #59486b;
         }
 
         .b2b-button:focus-visible {
-            outline: 3px solid #e5b94c;
+            outline: 3px solid #efb6c7;
             outline-offset: 3px;
         }
 
@@ -308,11 +244,7 @@
 
     <!-- Header / Banner de la Pastelería -->
     <header
-        class="bg-gradient-to-r from-darkPrimary via-primary to-[#9b2635] text-white shadow-md relative overflow-hidden">
-        <div class="holiday-lights" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
+        class="bg-gradient-to-r from-[#59486b] via-[#9b82c8] to-[#a9d8eb] text-white shadow-md relative overflow-hidden">
         <div
             class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]">
         </div>
@@ -325,18 +257,14 @@
             </h1>
             <p class="text-accent text-xs md:text-sm font-medium mt-0.5 tracking-wider uppercase">Pastelería Artesanal
             </p>
-            <p class="mt-3 inline-flex items-center gap-2 rounded-full border border-accent/50 bg-black/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
-                <i class="fa-solid fa-snowflake" aria-hidden="true"></i> Edición navideña
-                <i class="fa-solid fa-snowflake" aria-hidden="true"></i>
+            <p class="mt-3 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
+                <i class="fa-solid fa-leaf" aria-hidden="true"></i> Selección artesanal
             </p>
-            <div class="mt-2 flex items-center justify-center gap-3 text-2xl leading-none" aria-hidden="true">
-                <span>🦌</span><span>🎄</span><span>🦌</span>
-            </div>
         </div>
     </header>
 
     <!-- Navegación por Categorías (Pestañas estilo carta) -->
-    <nav class="sticky top-0 z-30 bg-[#fffaf0]/95 backdrop-blur-md shadow-sm border-b border-red-100">
+    <nav class="sticky top-0 z-30 bg-[#fdfaff]/95 backdrop-blur-md shadow-sm border-b border-pink-100">
         <div class="max-w-3xl mx-auto px-4 flex justify-center overflow-x-auto no-scrollbar py-2.5 gap-2">
             <button onclick="switchCategory('pan-dulces')" id="btn-pan-dulces"
                 class="category-btn px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 flex items-center gap-1.5 shadow-sm bg-primary text-white scale-105">
@@ -413,12 +341,12 @@
 
         <!-- Categoría: Pan dulces -->
         <div id="section-pan-dulces" class="category-section fade-in">
-            <div class="flex items-center justify-between mb-4 border-b border-red-100 pb-2">
+            <div class="flex items-center justify-between mb-4 border-b border-sky-100 pb-2">
                 <h2 class="font-serif text-xl md:text-2xl font-bold text-darkPrimary flex items-center gap-2">
                     <span class="text-primary"><i class="fa-solid fa-bread-slice"></i></span> Pan dulces
                 </h2>
                 <span
-                    class="text-[11px] font-semibold uppercase tracking-wider bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Especial de Navidad</span>
+                    class="text-[11px] font-semibold uppercase tracking-wider bg-[#e3f3fa] text-darkPrimary px-2.5 py-0.5 rounded-full">Selección especial</span>
             </div>
             <div id="grid-pan-dulces" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Se inyecta dinámicamente con JS -->
@@ -467,7 +395,7 @@
 
     <dialog id="product-modal" class="product-modal" aria-labelledby="product-modal-title"
         onclick="if (event.target === this) this.close()">
-        <div class="product-modal-panel relative w-full max-w-3xl overflow-hidden rounded-3xl border border-accent/50 bg-[#fffaf0] shadow-2xl">
+        <div class="product-modal-panel relative w-full max-w-3xl overflow-hidden rounded-3xl border border-accent/50 bg-[#fdfaff] shadow-2xl">
             <form method="dialog" class="absolute right-3 top-3 z-10">
                 <button type="submit" aria-label="Cerrar detalles"
                     class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-darkPrimary shadow transition hover:bg-white">
@@ -475,7 +403,7 @@
                 </button>
             </form>
             <div class="grid md:grid-cols-2">
-                <div class="h-64 bg-green-50 sm:h-80 md:h-full md:min-h-[400px]">
+                <div class="h-64 bg-sky-50 sm:h-80 md:h-full md:min-h-[400px]">
                     <img id="product-modal-image" src="" alt=""
                         class="h-full w-full object-cover">
                 </div>
@@ -483,7 +411,7 @@
                     <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Mariyu Sabores</p>
                     <h2 id="product-modal-title" class="font-serif text-2xl font-bold text-darkPrimary sm:text-3xl"></h2>
                     <p id="product-modal-description" class="mt-3 text-sm leading-relaxed text-gray-600"></p>
-                    <p id="product-modal-price" class="mt-4 w-fit rounded-lg bg-amber-100 px-3 py-1.5 text-sm font-bold text-darkPrimary"></p>
+                    <p id="product-modal-price" class="mt-4 w-fit rounded-lg bg-pink-100 px-3 py-1.5 text-sm font-bold text-darkPrimary"></p>
                     <div id="product-modal-sizes" class="mt-5 hidden">
                         <h3 class="mb-2 text-xs font-bold uppercase tracking-wide text-darkPrimary">Elegí el tamaño</h3>
                         <div id="product-modal-size-options" class="grid grid-cols-2 gap-2"></div>
@@ -744,13 +672,13 @@
                     const purchaseOptions = prod.sizes
                         ? `<div class="mt-2 grid grid-cols-2 gap-2">${prod.sizes.map(size => `
                             <button type="button" data-size-option="${size.weight}"
-                                class="rounded-lg border border-green-200 bg-green-50 px-2 py-1.5 text-left text-[10px] font-semibold text-darkPrimary hover:bg-green-100 transition">
+                                class="rounded-lg border border-pink-200 bg-pink-50 px-2 py-1.5 text-left text-[10px] font-semibold text-darkPrimary hover:bg-pink-100 transition">
                                 <span class="block">${size.weight}</span>
                                 ${size.price ? `<span class="block text-[9px] font-medium text-gray-600">${size.price}</span>` : ''}
                             </button>
                         `).join('')}</div>`
                         : `<div class="mt-2 flex items-center justify-between">
-                            <button type="button" class="text-[10px] bg-green-50 text-primary hover:bg-primary hover:text-white px-2.5 py-1 rounded-md font-semibold transition">Ver detalle</button>
+                            <button type="button" class="text-[10px] bg-sky-50 text-primary hover:bg-primary hover:text-white px-2.5 py-1 rounded-md font-semibold transition">Ver detalle</button>
                         </div>`;
 
                     card.innerHTML = `
@@ -761,7 +689,7 @@
                         <div class="flex-grow min-w-0">
                             <div class="flex items-start justify-between gap-1">
                                 <h3 class="font-serif text-sm sm:text-base font-bold text-darkPrimary truncate">${prod.name}</h3>
-                                ${displayPrice ? `<span class="text-xs sm:text-sm font-bold text-primary whitespace-nowrap bg-amber-50 px-2 py-0.5 rounded-md">${displayPrice}</span>` : ''}
+                                ${displayPrice ? `<span class="text-xs sm:text-sm font-bold text-primary whitespace-nowrap bg-pink-50 px-2 py-0.5 rounded-md">${displayPrice}</span>` : ''}
                             </div>
                            <p class="product-description text-gray-600 text-[11px] sm:text-xs leading-snug mt-1 line-clamp-2">${prod.description}</p>
                             ${purchaseOptions}
@@ -798,7 +726,7 @@
                 product.sizes.forEach(size => {
                     const button = document.createElement('button');
                     button.type = 'button';
-                    button.className = 'rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm font-semibold text-darkPrimary transition hover:bg-green-100';
+                    button.className = 'rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm font-semibold text-darkPrimary transition hover:bg-sky-100';
                     button.textContent = size.price ? `${size.weight} · ${size.price}` : size.weight;
                     if (size.weight === selectedSize) {
                         button.classList.add('ring-2', 'ring-primary');
